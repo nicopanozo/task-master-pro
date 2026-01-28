@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.env
+*.db
+prisma/*.db
+.env.local
+*.log
+.DS_Store
+
+# Deliverable doc — not for repo
+README_DELIVERABLE.md

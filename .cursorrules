@@ -1,0 +1,32 @@
+# TaskMaster Pro — Cursor Rules
+
+## Architecture
+
+- **Clean Architecture**: Respect layer boundaries. Dependencies point inward only (domain ← application ← infrastructure ← interface).
+- **Domain**: Entities and business rules only. No framework or DB imports.
+- **Application**: Use cases and application services. Orchestrate domain and ports; no HTTP or DB details.
+- **Infrastructure**: Implementations (Prisma, external APIs). Implements ports defined in application/domain.
+- **Interface**: HTTP routes, controllers, DTOs. Controllers delegate to use cases; no business logic in controllers.
+
+## Code Quality
+
+- **Strong typing**: Use TypeScript strict mode. No `any`. Prefer explicit types for function params and return values.
+- **Separation of concerns**: Business logic lives in domain/application. Controllers only validate input, call use cases, and map responses.
+- **Naming**: Use meaningful names. Suffix use cases with `UseCase`, repositories with `Repository`, DTOs with `Dto` or `Request`/`Response` where appropriate.
+- **Documentation**: JSDoc for public APIs (use cases, repositories, complex functions). Brief comments for non-obvious business rules.
+
+## Standards
+
+- **No shortcut code**: No TODOs, placeholder logic, or "demo-only" implementations. Production-quality error handling and validation.
+- **Validation**: Validate at the boundary (e.g. with Zod or class-validator). Return 400 with clear messages for invalid input.
+- **Errors**: Use domain/application errors; map to HTTP status in a central error handler (e.g. NotFound → 404, ValidationError → 400).
+- **Tests**: Unit tests for use cases and critical logic; integration tests for API where valuable. No untested business logic.
+
+## File Structure
+
+- `src/domain/` — entities, value objects, enums
+- `src/application/` — use cases, ports (interfaces), DTOs
+- `src/infrastructure/` — Prisma, repositories, external services
+- `src/interface/` — Express routes, controllers, middleware (validation, error handling)
+
+Follow this structure for all new features. Do not put business logic in `interface/` or `infrastructure/` beyond delegation and I/O.

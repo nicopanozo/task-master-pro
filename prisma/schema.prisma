@@ -1,0 +1,21 @@
+// TaskMaster Pro — SQLite schema
+// Clean Architecture: this file is part of Infrastructure (ORM mapping).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  status      String   @default("PENDING") // PENDING | COMPLETED (SQLite has no enum)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("tasks")
+}
